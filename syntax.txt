@@ -40,3 +40,8 @@
 | BINDINGS = [("q", "quit", "Q")]  | Hotkeys        | Maps keyboard keys to action_<name> methods. |
 | CSS = """ ... """                | Styling        | Styles borders, sizes, colors, & alignment.  |
 +----------------------------------+----------------+----------------------------------------------+
+
+To commit changes to Github:
+git add .
+git commit -m "short description of what you built"
+git push
