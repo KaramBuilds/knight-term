@@ -1,0 +1,42 @@
+====================================================================================================
+                                    PYTHON-CHESS SYNTAX REFERENCE
+====================================================================================================
++----------------------------------+----------------+----------------------------------------------+
+
+| Syntax                           | Category       | What It Does                                 |
++----------------------------------+----------------+----------------------------------------------+
+
+| chess.Board()                    | Setup          | Creates standard 8x8 board (or pass FEN).    |
+| chess.square(file, rank)         | Coordinates    | Converts file (0-7) & rank (0-7) to ID 0-63. |
+| board.piece_at(square)           | Inspection     | Returns Piece object at square, or None.     |
+| piece.symbol()                   | Inspection     | Returns char ('P'/'p', 'N'/'n', 'K'/'k').    |
+| board.push_san("e4")             | Gameplay       | Validates & plays SAN move; raises ValueError|
+| board.pop()                      | Gameplay       | Undoes the last move played on the board.    |
+| board.turn                       | State          | Boolean: True = White's turn, False = Black. |
+| board.is_check()                 | State          | Returns True if current side is in check.    |
+| board.is_checkmate()             | State          | Returns True if current side is checkmated.  |
+| board.legal_moves                | Validation     | Dynamic list/generator of all legal moves.   |
++----------------------------------+----------------+----------------------------------------------+
+
+====================================================================================================
+                                      TEXTUAL SYNTAX REFERENCE
+====================================================================================================
++----------------------------------+----------------+----------------------------------------------+
+
+| Syntax                           | Category       | What It Does                                 |
++----------------------------------+----------------+----------------------------------------------+
+
+| class MyApp(App):                | App Core       | Defines main TUI app subclassing Textual App.|
+| MyApp().run()                    | App Core       | Starts the full-screen terminal event loop.  |
+| def compose(self)->ComposeResult:| Layout         | Yields widgets to build the screen layout.   |
+| Horizontal() / Vertical()        | Containers     | Context managers arranging widgets side/stack|
+| Static("text", id="board")       | Widget         | Displays text/art; change via .update().     |
+| Input(placeholder="...")         | Widget         | Text input box for typing moves/commands.    |
+| Header() / Footer()              | Widget         | Top title/clock bar & bottom hotkey bar.     |
+| self.query_one("#board", Static) | Selection      | Finds a widget on screen by its CSS #id.     |
+| widget.update("new text")        | Updates        | Refreshes the displayed text inside a widget.|
+| on_mount(self)                   | Lifecycle      | Runs automatically right after UI mounts.    |
+| on_input_submitted(self, event)  | Events         | Runs when Enter is pressed; read event.value.|
+| BINDINGS = [("q", "quit", "Q")]  | Hotkeys        | Maps keyboard keys to action_<name> methods. |
+| CSS = """ ... """                | Styling        | Styles borders, sizes, colors, & alignment.  |
++----------------------------------+----------------+----------------------------------------------+
