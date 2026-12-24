@@ -10,9 +10,13 @@ class MyApp(App):
         super().__init__()
         self.puzzle_solved = False
         self.puzzles = [
-            "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
-            "1r6/1p3p2/1P1R2pn/1rPpk3/p5P1/P3PP2/8/3R2K1 w - - 0 34",
+            "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",                             # 1. Rd8#
+            "r1bqk2r/pppp1ppp/2n2n2/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1", # 2. Qxf7#
+            "1r6/1p3p2/1P1R2pn/1rPpk3/p5P1/P3PP2/8/3R2K1 w - - 0 34",            # 3. R1d5#
+            "6k1/5ppp/8/8/8/5Q2/5PPP/6K1 w - - 0 1",                             # 4. Qa8#
         ]
+
+
         self.index = 0
         self.board = chess.Board(self.puzzles[self.index])
     def render_board(self) -> str:
